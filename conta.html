@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conta — NÁCAR</title><meta name="description" content="Estúdio de unhas, depilação e estética NÁCAR. Manicures, pedicures e vernizes limpos 8-free."><link rel="stylesheet" href="style.css?v=nacar2"></head><body>
+<div class="announce">Cartão-presente online · recebe até 500 MT grátis</div>
+<header><a class="logo" href="index.html">nácar<small>Estúdio de unhas</small></a>
+<nav class="hnav"><a href="index.html#servicos">Serviços</a><a href="index.html#loja">Loja</a><a href="index.html#estudio">Estúdio</a><a href="index.html#sobre">Sobre</a><a href="chat.html">Chat</a></nav>
+<nav class="actions"><a class="btn ghost small" href="conta.html">Entrar</a><a class="btn small" href="marcacao.html">Marcar<span id="encCount"></span></a><button class="burger" id="burger" aria-label="Menu">≡</button></nav></header>
+<div class="drawer" id="drawer"><button class="burger" style="align-self:flex-end;display:block" onclick="document.getElementById('drawer').classList.remove('open')" aria-label="Fechar">×</button>
+<a href="index.html#servicos">Serviços</a><a href="index.html#loja">Loja</a><a href="index.html#estudio">Estúdio</a><a href="index.html#sobre">Sobre</a><a href="chat.html">Chat</a>
+<a class="btn ghost" href="conta.html">Entrar ou criar conta</a><a class="btn" href="marcacao.html">Marcar agora</a></div>
+
+<main class="wrap" style="max-width:600px"><p class="eyebrow">Conta</p><h1>A tua conta</h1>
+<p class="lead" id="estado">Entra para marcares, encomendares e falares no chat.</p>
+<form id="f"><label>E-mail</label><input name="email" type="email" required autocomplete="email">
+<label>Senha</label><input name="senha" type="password" required minlength="6" autocomplete="current-password">
+<button class="btn" style="width:100%;margin-top:24px">Entrar</button>
+<button class="btn ghost" style="width:100%;margin-top:12px" type="button" id="criar">Criar conta</button></form>
+<p id="msg"></p><div id="hist"></div>
+<button class="btn ghost" id="sair" style="display:none;margin-top:20px">Sair</button></main>
+<footer><div class="cols">
+<div><a class="logo" href="index.html">nácar<small>Estúdio de unhas</small></a><p style="margin-top:16px;color:#555;font-weight:300;line-height:1.65">Unhas limpas e saudáveis — e depilação e estética com o mesmo cuidado. Beleza que se sente, não só se vê.</p></div>
+<div><h4>Serviços</h4><a href="index.html#manicures">Manicures</a><a href="index.html#pedicures">Pedicures</a><a href="index.html#depinacaro">Depilação</a><a href="index.html#estetica">Estética</a></div>
+<div><h4>Loja</h4><a href="index.html#loja">Vernizes puros</a><a href="index.html#loja">Cuidado</a><a href="index.html#loja">Postiças</a><a href="marcacao.html">Encomenda</a></div>
+<div><h4>Conta</h4><a href="conta.html">Entrar / criar conta</a><a href="marcacao.html">Marcação</a><a href="chat.html">Chat</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div>
+</div><div class="fine"><span>© NÁCAR — Estúdio de unhas</span><span>Pagamento pendente por M-Pesa e e-Mola, confirmado no chat. Sem cobrança automática.</span></div></footer>
+<script src="dados.js"></script><script src="supabase.js"></script><script src="app.js?v=nacar2"></script>
+<script>
+var next=new URLSearchParams(location.search).get('next');
+async function auth(tipo){var fd=new FormData(f),email=fd.get('email'),senha=fd.get('senha');
+ try{var r=await api('/auth/v1/'+(tipo==='criar'?'signup':'token?grant_type=password'),'POST',{email:email,password:senha});
+ if(r&&r.access_token){localStorage.nacar_token=r.access_token;localStorage.nacar_email=email;msg.textContent='Sessão iniciada.';if(next)location.href=next;else mostrar();}
+ else msg.textContent='Conta criada. Agora entra com o teu e-mail e senha.';}
+ catch(e){msg.textContent='Não foi possível: '+e.message;}}
+f.onsubmit=function(e){e.preventDefault();auth('entrar')};criar.onclick=function(){auth('criar')};
+sair.onclick=function(){localStorage.removeItem('nacar_token');localStorage.removeItem('nacar_email');location.reload();};
+async function mostrar(){if(!logado())return;estado.textContent='Sessão: '+localStorage.nacar_email;sair.style.display='inline-block';f.style.display='none';
+ try{var rows=await api('/rest/v1/site_orders?site=eq.nacar&email=eq.'+encodeURIComponent(localStorage.nacar_email)+'&order=created_at.desc','GET',null,localStorage.nacar_token);
+ hist.innerHTML='<h2 style="font-size:34px;margin:34px 0 10px">As minhas marcações e encomendas</h2>'+((rows||[]).map(function(r){return '<div class="line"><span>'+r.order_number+'</span><b>'+fmt(r.total)+' — '+r.status+'</b></div>'}).join('')||'<p>Sem pedidos ainda.</p>')+'<p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="marcacao.html">Nova marcação</a><a class="btn ghost" href="chat.html">Abrir chat</a></p>';}catch(e){}}
+mostrar();
+</script><script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="img-5.js"></script><script src="img-6.js"></script><script src="img-7.js"></script><script src="img-8.js"></script><script src="img-9.js"></script><script src="img-10.js"></script><script src="img-11.js"></script><script src="img-12.js"></script><script src="img-13.js"></script><script src="img-14.js"></script><script src="img-15.js"></script><script src="img-16.js"></script><script src="img-swap.js"></script></body></html>

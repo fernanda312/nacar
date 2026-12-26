@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marcação e encomenda — NÁCAR</title><meta name="description" content="Estúdio de unhas, depilação e estética NÁCAR. Manicures, pedicures e vernizes limpos 8-free."><link rel="stylesheet" href="style.css?v=nacar2"></head><body>
+<div class="announce">Cartão-presente online · recebe até 500 MT grátis</div>
+<header><a class="logo" href="index.html">nácar<small>Estúdio de unhas</small></a>
+<nav class="hnav"><a href="index.html#servicos">Serviços</a><a href="index.html#loja">Loja</a><a href="index.html#estudio">Estúdio</a><a href="index.html#sobre">Sobre</a><a href="chat.html">Chat</a></nav>
+<nav class="actions"><a class="btn ghost small" href="conta.html">Entrar</a><a class="btn small" href="marcacao.html">Marcar<span id="encCount"></span></a><button class="burger" id="burger" aria-label="Menu">≡</button></nav></header>
+<div class="drawer" id="drawer"><button class="burger" style="align-self:flex-end;display:block" onclick="document.getElementById('drawer').classList.remove('open')" aria-label="Fechar">×</button>
+<a href="index.html#servicos">Serviços</a><a href="index.html#loja">Loja</a><a href="index.html#estudio">Estúdio</a><a href="index.html#sobre">Sobre</a><a href="chat.html">Chat</a>
+<a class="btn ghost" href="conta.html">Entrar ou criar conta</a><a class="btn" href="marcacao.html">Marcar agora</a></div>
+
+<main class="wrap" style="max-width:820px"><p class="eyebrow">Marcação · Encomenda</p><h1>Reserva o teu momento</h1>
+<p class="lead">Escolhe o serviço, o dia e a hora — ou confirma os produtos da tua encomenda. O pagamento fica pendente por M-Pesa ou e-Mola e é confirmado contigo no chat. Sem cobrança automática.</p>
+<div id="gate" style="margin-top:26px"></div>
+<form id="f">
+<label>Serviço (opcional)</label><select name="servico" id="servicoSel"><option value="">Sem marcação — só encomenda de produtos</option></select>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div><label>Dia</label><input name="dia" type="date"></div><div><label>Hora</label><input name="hora" type="time"></div></div>
+<div id="lista" style="margin-top:30px"></div><p id="total" style="font-size:22px;margin:16px 0"></p>
+<label>Nome</label><input name="nome" required autocomplete="name">
+<label>Telemóvel</label><input name="tel" required autocomplete="tel" placeholder="84 / 85 / 86 / 87 …">
+<label>Endereço (para entrega de produtos)</label><input name="endereco" value="Maputo">
+<label>Pagamento</label><div class="payrow"><label><input type="radio" name="pay" value="M-Pesa" checked>M-Pesa</label><label><input type="radio" name="pay" value="e-Mola">e-Mola</label></div>
+<label>Notas</label><textarea name="notas" rows="3" placeholder="Cor preferida, alergias, horário de entrega…"></textarea>
+<button class="btn" style="width:100%;margin-top:26px">Confirmar</button>
+<p style="color:#555;margin-top:14px;line-height:1.6">Pagamento pendente, confirmado no chat antes do serviço ou da entrega. Nenhuma cobrança automática.</p>
+</form><p id="msg"></p></main>
+<footer><div class="cols">
+<div><a class="logo" href="index.html">nácar<small>Estúdio de unhas</small></a><p style="margin-top:16px;color:#555;font-weight:300;line-height:1.65">Unhas limpas e saudáveis — e depilação e estética com o mesmo cuidado. Beleza que se sente, não só se vê.</p></div>
+<div><h4>Serviços</h4><a href="index.html#manicures">Manicures</a><a href="index.html#pedicures">Pedicures</a><a href="index.html#depinacaro">Depilação</a><a href="index.html#estetica">Estética</a></div>
+<div><h4>Loja</h4><a href="index.html#loja">Vernizes puros</a><a href="index.html#loja">Cuidado</a><a href="index.html#loja">Postiças</a><a href="marcacao.html">Encomenda</a></div>
+<div><h4>Conta</h4><a href="conta.html">Entrar / criar conta</a><a href="marcacao.html">Marcação</a><a href="chat.html">Chat</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div>
+</div><div class="fine"><span>© NÁCAR — Estúdio de unhas</span><span>Pagamento pendente por M-Pesa e e-Mola, confirmado no chat. Sem cobrança automática.</span></div></footer>
+<script src="dados.js"></script><script src="supabase.js"></script><script src="app.js?v=nacar2"></script>
+<script>
+var sel=document.getElementById('servicoSel');
+window.servicos.forEach(function(s){var o=document.createElement('option');o.value=s.id;o.textContent=s.cat+' — '+s.nome+' · '+fmt(s.preco);sel.appendChild(o);});
+var pre=new URLSearchParams(location.search).get('servico');if(pre)sel.value=pre;
+function svc(){return window.servicos.find(function(s){return s.id===Number(sel.value)})}
+function render(){var a=enc(),t=0,html='';
+ var s=svc();if(s){t+=s.preco;html+='<div class="line"><span>Marcação: '+s.nome+'</span><b>'+fmt(s.preco)+'</b></div>';}
+ html+=a.map(function(i,ix){var p=window.produtos.find(function(x){return x.id===i.id});t+=p.preco*i.qty;return '<div class="line"><span>'+p.nome+' <button type="button" onclick="mudar('+ix+',-1)">−</button> '+i.qty+' <button type="button" onclick="mudar('+ix+',1)">+</button></span><b>'+fmt(p.preco*i.qty)+'</b></div>'}).join('');
+ lista.innerHTML=html||'<p>Sem serviço nem produtos ainda. <a href="index.html#servicos"><u>Ver serviços</u></a> ou <a href="index.html#loja"><u>ver a loja</u></a>.</p>';
+ total.textContent=t?'Total: '+fmt(t):'';return t;}
+function mudar(ix,d){var a=enc();a[ix].qty+=d;if(a[ix].qty<1)a.splice(ix,1);guardarEnc(a);render();}
+sel.onchange=render;render();
+if(!logado()){f.style.display='none';gate.innerHTML='<p class="lead">Entra na tua conta para marcar, encomendar e acompanhar tudo no chat.</p><p style="margin:18px 0"><a class="btn" href="conta.html?next=marcacao.html">Entrar ou criar conta</a></p>';}
+f.onsubmit=async function(e){e.preventDefault();if(!logado()){pedirLogin('marcacao.html');return;}
+ var s=svc(),a=enc();if(!s&&!a.length){msg.textContent='Escolhe um serviço ou adiciona um produto primeiro.';return;}
+ var fd=new FormData(f);if(s&&(!fd.get('dia')||!fd.get('hora'))){msg.textContent='Escolhe o dia e a hora da marcação.';return;}
+ var items=[];if(s)items.push({nome:'Marcação: '+s.nome+' — '+fd.get('dia')+' '+fd.get('hora'),qty:1,preco:s.preco});
+ a.forEach(function(i){var p=window.produtos.find(function(x){return x.id===i.id});items.push({nome:p.nome,qty:i.qty,preco:p.preco});});
+ var t=items.reduce(function(x,i){return x+i.preco*i.qty},0);
+ try{var n=await saveOrder(items,fd.get('nome'),fd.get('tel'),localStorage.nacar_email||'',t,fd.get('pay'),(s?'Marcação '+fd.get('dia')+' '+fd.get('hora')+'. ':'')+(fd.get('notas')||''),fd.get('endereco'));
+ guardarEnc([]);f.style.display='none';lista.innerHTML='';total.textContent='';
+ msg.innerHTML='Pedido <b>'+n+'</b> registado. Pagamento '+fd.get('pay')+' pendente — confirmamos contigo no chat. <a href="chat.html"><u>Abrir chat</u></a>';}
+ catch(err){msg.textContent='Não foi possível: '+err.message;}};
+</script><script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="img-5.js"></script><script src="img-6.js"></script><script src="img-7.js"></script><script src="img-8.js"></script><script src="img-9.js"></script><script src="img-10.js"></script><script src="img-11.js"></script><script src="img-12.js"></script><script src="img-13.js"></script><script src="img-14.js"></script><script src="img-15.js"></script><script src="img-16.js"></script><script src="img-swap.js"></script></body></html>
